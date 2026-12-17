@@ -88,61 +88,26 @@
 }
 .nav .btn.outline:hover { background: #e9f0e5; color: var(--green); }
 .nav .btn:not(.outline):hover { background: var(--deep); }
-.nav .nav-search {
-    display: flex;
-    align-items: center;
-    flex: 0 1 220px;
-    min-width: 145px;
-    height: 42px;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    background: #fff;
-    padding: 0 4px 0 11px;
-    margin: 0 0 0 4px;
-    overflow: hidden;
-    transition: border-color .18s ease, box-shadow .18s ease;
-}
-.nav .nav-search:focus-within {
-    border-color: var(--green);
-    box-shadow: 0 0 0 2px #24533e20;
-}
-.nav .nav-search input {
-    width: 100%;
-    min-width: 0;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    outline: none;
-    font-size: 13px;
-    color: var(--ink);
-}
-.nav .nav-search button {
-    display: grid;
-    place-items: center;
-    flex: 0 0 32px;
-    height: 32px;
-    border-radius: 6px;
-    background: transparent;
+.nav .actions .btn.active, .nav .actions .btn[aria-current="page"] {
+    background: #dfeadd;
     color: var(--green);
 }
-.nav .nav-search button:hover { background: #e9f0e5; }
+.nav .btn.soft:hover { background: #dfeadd; color: var(--green); }
 .nav a:focus-visible, .nav button:focus-visible {
     outline: 2px solid var(--green);
     outline-offset: 2px;
 }
-@media (max-width: 1100px) {
+@media (max-width: 760px) {
     .nav { height: auto; padding: 12px 0; }
     .nav .wrap { flex-wrap: wrap; gap: 10px; }
     .nav .navlinks { order: 3; flex: 1 0 100%; margin: 0; justify-content: center; flex-wrap: wrap; }
     .nav .actions { margin-left: auto; flex-wrap: wrap; }
-    .nav .nav-search { flex: 0 1 230px; }
 }
 @media (max-width: 600px) {
     .nav .wrap { gap: 10px; }
     .nav .logo { font-size: 22px; }
     .nav .navlinks { gap: 4px; }
     .nav .navlinks a { padding: 8px 9px; font-size: 13px; min-height: 36px; }
-    .nav .nav-search { flex: 1 0 100%; margin: 0; }
     .nav .actions { gap: 5px; }
     .nav .actions .btn { min-height: 36px; padding: 7px 10px; font-size: 12px; }
 }
@@ -151,7 +116,7 @@
     .nav .actions { margin-left: 0; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .nav a, .nav button, .nav .nav-search { transition: none; }
+    .nav a, .nav button { transition: none; }
 }
 
 /* ===== Penyempurnaan beranda dan footer ===== */
