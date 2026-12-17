@@ -1,0 +1,33 @@
+# Naungi — Prototipe DPPL dengan alur akun
+
+## Jalankan
+Ekstrak ZIP, buka folder Naungi_Alur di VS Code, lalu buka index.html di browser atau via Live Server. Tidak memerlukan Laravel, MySQL, atau XAMPP.
+
+## Alur pengujian pertama: pemilik kos baru
+1. Beranda → Daftarkan Kos → Daftar sebagai pemilik kos.
+2. Isi informasi contoh (misalnya nama Pemilik Contoh, email pemilik@demo.test, kata sandi contoh minimal 8 karakter). Klik Daftar dan Simulasikan verifikasi email.
+3. Dashboard admin kosong → Daftarkan kos → isi nama, alamat, fasilitas, deskripsi, peraturan, harga awal.
+4. Data kamar → Tambah kamar → isi nomor dan harga kamar. Kos tampil di daftar publik setelah memiliki kamar.
+
+## Alur pengujian kedua: pemesanan hingga menjadi penghuni
+1. Klik Ganti akun demo atau Keluar → Daftar sebagai pencari kos. Buat akun dummy yang berbeda. Verifikasi email contoh.
+2. Beranda → Cari Kos → pilih kos yang baru ditambahkan → pilih kamar → Pesan → isi tanggal masuk, durasi dan catatan → ajukan.
+3. Gunakan tautan Akses demo di footer untuk kembali ke akun pemilik kos tadi. Dashboard → Pemesanan → Setujui.
+4. Ganti akun demo menjadi calon penghuni tadi → Pemesanan Saya → Bayar sewa pertama → Kirim bukti dummy.
+5. Kembali ke akun pemilik → Verifikasi pembayaran → Terima. Kamar berstatus Terisi; akun calon penghuni memperoleh peran penghuni.
+6. Ganti akun demo ke akun pengguna tadi; dashboard penghuni tampil. Admin bisa menambahkan tagihan manual dan pengumuman; penghuni bisa melaporkan keluhan.
+
+Tersedia akun demo yang sudah terisi: Raka Demo (calon penghuni dengan pemesanan awal), Nina Demo (penghuni aktif), Admin Demo (pemilik kos contoh). Akses melalui tombol Coba akun demo. Semua akun baru yang telah diverifikasi juga ada di daftar akun demo. Untuk mengulang pengujian gunakan Reset data simulasi.
+
+Data tersimpan di localStorage browser. Identitas akun dan pembatasan halaman hanya simulasi frontend, bukan keamanan nyata. Tidak ada password, email, file bukti pembayaran, atau uang yang benar-benar dikirim/disimpan ke server. Data contoh dan gambar ilustrasi bukan data nyata. Tidak semua proses otomatis/33 use case DPPL direalisasikan penuh. Batas bayar 24 jam ditampilkan, dan status kedaluwarsa diperiksa saat membuka halaman (bukan cron). Tagihan manual dapat dibuat admin. Tidak ada tagihan periodik otomatis dan SMTP yang sebenarnya.
+
+## Tambahan UC31 dan UC32
+- Tagihan otomatis dibuat mulai bulan setelah pembayaran sewa pertama, berdasarkan tanggal penghuni masuk dan harga kamar. Apabila tanggal masuk 29–31 tidak ada di bulan berikutnya, jatuh tempo pada hari terakhir bulan tersebut.
+- Pengingat H-3, H-1, dan terlambat muncul sebagai notifikasi penghuni. Email hanya dicatat pada riwayat dummy.
+- Pengingat dan tagihan tidak dibuat ganda. Tagihan lunas atau menunggu verifikasi tidak diberikan pengingat.
+- Pada Admin > Tagihan, ubah tanggal simulasi, klik Jalankan simulasi. Coba akun Admin Demo dan Nina Demo dengan tanggal 17, 19, 21 Desember 2026, kemudian 1 Januari 2027. Kembali ke akun Nina untuk melihat notifikasi.
+- Waktu simulasi tidak menjalankan cron sungguhan. Pekerjaan dicek saat halaman dibuka dan setiap menit selama browser terbuka. Data bulan mendatang yang dibuat saat simulasi tetap tersimpan ketika tanggal dikembalikan. Reset data simulasi untuk memulai ulang.
+- Daftar gambar subbab 3.4 sudah diperiksa (23 mockup). Lihat Audit_DPPL.md untuk hasil perbandingan, termasuk keterbatasan.
+
+## Jika menggunakan proyek versi Alur sebelumnya
+Salin dppl-extra.js ke folder yang sama dengan app.js, kemudian tambahkan <script src="dppl-extra.js"></script> tepat setelah tag script app.js pada index.html. Jangan menghapus app.js. Tambahan ini berdiri sendiri dan menyertakan CSS; tidak wajib menyalin ulang style.css. Jika tombol Google sudah ditambahkan manual pada app.js, skrip tambahan tidak menggandakan tombol dengan href #google.
