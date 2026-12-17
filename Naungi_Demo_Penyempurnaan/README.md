@@ -31,3 +31,12 @@ Data tersimpan di localStorage browser. Identitas akun dan pembatasan halaman ha
 
 ## Jika menggunakan proyek versi Alur sebelumnya
 Salin dppl-extra.js ke folder yang sama dengan app.js, kemudian tambahkan <script src="dppl-extra.js"></script> tepat setelah tag script app.js pada index.html. Jangan menghapus app.js. Tambahan ini berdiri sendiri dan menyertakan CSS; tidak wajib menyalin ulang style.css. Jika tombol Google sudah ditambahkan manual pada app.js, skrip tambahan tidak menggandakan tombol dengan href #google.
+
+## Revisi langganan dan tampilan NAUNGI
+- Basic Rp50.000 (maksimal 20 kamar), Pro Rp100.000 (maksimal 50 kamar), Business Rp200.000 (maksimal 100 kamar), masing-masing per 30 hari. Jumlah properti tidak dibatasi; semua kamar terdaftar dihitung, kosong maupun terisi.
+- Pilih paket melalui Daftarkan Kos, tinjau rincian, daftar/masuk sebagai pemilik, verifikasi, konfirmasi pembayaran simulasi. Langganan Saya menampilkan masa aktif, kuota, properti, perpanjangan, perubahan paket, serta riwayat.
+- Perpanjangan paket sama menambah 30 hari setelah masa aktif. Perubahan paket memulai 30 hari baru dengan biaya penuh, tanpa prorata; paket yang lebih kecil tidak dapat dipilih jika kuota tidak cukup.
+- Langganan tidak aktif: tidak menerima pemesanan baru atau menambah properti/kamar; pengelolaan penghuni yang sudah ada tetap berjalan.
+- Data sebelumnya di localStorage dipertahankan. Pemilik dengan properti lama dan tanpa langganan diberi data awal simulasi 30 hari; bukan transaksi pembayaran. Data lama melebihi 100 kamar tidak dapat menambah kamar sampai tersedia paket khusus.
+- Admin bisa menghapus pengumuman milik propertinya setelah konfirmasi.
+- Akses pengujian: buka index.html#demo langsung. Tidak tersedia dalam menu publik. Ini bukan kontrol keamanan. Jangan gunakan data pribadi asli. Sistem lokal tanpa backend, autentikasi dan transaksi nyata. Tampilan publik dibuat menyerupai produk, tetapi proyek tetap prototipe akademik.
