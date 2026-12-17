@@ -25,3 +25,131 @@
 @media(max-width:700px){.role-cards{grid-template-columns:1fr}.hero-image{height:240px}.role-switch{min-width:135px}.nav .actions{flex-wrap:wrap;justify-content:flex-end}.next-action{align-items:start;flex-direction:column}.steps{grid-template-columns:1fr;margin:15px 0;padding:12px;gap:10px}.step{flex-direction:row;justify-content:flex-start;text-align:left;gap:10px}.step:not(:last-child):after{display:none}.topbar .role-switch{max-width:170px}.navlinks a{font-size:13px}.nav .wrap{justify-content:space-between}.nav .actions{margin-left:0}.order-summary{flex-wrap:wrap}}
 .owner-link{white-space:nowrap;font-size:14px}.onboard-list{margin:10px 0 22px;padding-left:25px;color:var(--ink)}.onboard-list li{padding:7px 0}.nav .actions{gap:10px}.auth .tabs{margin-top:8px}.auth .tabs a{font-size:13px}
 
+
+/* ===== Revisi navbar NAUNGI ===== */
+.nav { height: 76px; padding: 0; }
+.nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 12px;
+}
+.nav .logo { flex: none; white-space: nowrap; font-size: 26px; letter-spacing: -.8px; }
+.nav .navlinks {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    order: 0;
+    margin-left: auto;
+    gap: 4px;
+}
+.nav .navlinks a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    flex: none;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--green);
+    white-space: nowrap;
+    transition: background-color .18s ease, color .18s ease;
+}
+.nav .navlinks a:hover { background: #e9f0e5; color: var(--green); }
+.nav .navlinks a.active, .nav .navlinks a[aria-current="page"] {
+    background: #dfeadd;
+    color: var(--green);
+}
+.nav .navlinks a:active { background: #cfdfca; }
+.nav .actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: 0;
+}
+.nav .actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: background-color .18s ease, color .18s ease;
+}
+.nav .btn.outline:hover { background: #e9f0e5; color: var(--green); }
+.nav .btn:not(.outline):hover { background: var(--deep); }
+.nav .nav-search {
+    display: flex;
+    align-items: center;
+    flex: 0 1 220px;
+    min-width: 145px;
+    height: 42px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fff;
+    padding: 0 4px 0 11px;
+    margin: 0 0 0 4px;
+    overflow: hidden;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+.nav .nav-search:focus-within {
+    border-color: var(--green);
+    box-shadow: 0 0 0 2px #24533e20;
+}
+.nav .nav-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    outline: none;
+    font-size: 13px;
+    color: var(--ink);
+}
+.nav .nav-search button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--green);
+}
+.nav .nav-search button:hover { background: #e9f0e5; }
+.nav a:focus-visible, .nav button:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+@media (max-width: 1100px) {
+    .nav { height: auto; padding: 12px 0; }
+    .nav .wrap { flex-wrap: wrap; gap: 10px; }
+    .nav .navlinks { order: 3; flex: 1 0 100%; margin: 0; justify-content: center; flex-wrap: wrap; }
+    .nav .actions { margin-left: auto; flex-wrap: wrap; }
+    .nav .nav-search { flex: 0 1 230px; }
+}
+@media (max-width: 600px) {
+    .nav .wrap { gap: 10px; }
+    .nav .logo { font-size: 22px; }
+    .nav .navlinks { gap: 4px; }
+    .nav .navlinks a { padding: 8px 9px; font-size: 13px; min-height: 36px; }
+    .nav .nav-search { flex: 1 0 100%; margin: 0; }
+    .nav .actions { gap: 5px; }
+    .nav .actions .btn { min-height: 36px; padding: 7px 10px; font-size: 12px; }
+}
+@media (max-width: 340px) {
+    .nav .wrap { justify-content: center; }
+    .nav .actions { margin-left: 0; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nav a, .nav button, .nav .nav-search { transition: none; }
+}
