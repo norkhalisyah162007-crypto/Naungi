@@ -40,3 +40,7 @@ Salin dppl-extra.js ke folder yang sama dengan app.js, kemudian tambahkan <scrip
 - Data sebelumnya di localStorage dipertahankan. Pemilik dengan properti lama dan tanpa langganan diberi data awal simulasi 30 hari; bukan transaksi pembayaran. Data lama melebihi 100 kamar tidak dapat menambah kamar sampai tersedia paket khusus.
 - Admin bisa menghapus pengumuman milik propertinya setelah konfirmasi.
 - Akses pengujian: buka index.html#demo langsung. Tidak tersedia dalam menu publik. Ini bukan kontrol keamanan. Jangan gunakan data pribadi asli. Sistem lokal tanpa backend, autentikasi dan transaksi nyata. Tampilan publik dibuat menyerupai produk, tetapi proyek tetap prototipe akademik.
+
+## Penyempurnaan bahasa antarmuka
+Nama akun uji bawaan diperbarui tanpa mengubah ID atau email login. Kata "dummy", "contoh", dan "demo" di label antarmuka normal diganti dengan istilah layanan; keterangan transaksi dan data uji tetap diperlihatkan pada tindakan terkait. Gunakan akun uji, bukan data asli. Pembayaran, unggahan, dan email tidak dikirim ke server.
+Halaman #demo tetap dapat dibuka secara langsung. Setelah masuk sebagai pemilik, buka kembali #demo dan pilih Uji otomatisasi tagihan (alternatif: #admin/testing). Uji Google tersedia melalui #demo, bukan tombol autentikasi publik; tidak ada koneksi Google nyata. Pekerjaan otomatis tagihan normal tetap berjalan.

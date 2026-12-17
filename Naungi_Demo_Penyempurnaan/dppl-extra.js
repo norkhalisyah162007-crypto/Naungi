@@ -63,7 +63,7 @@
 
   function googlePage(){
     return shell('<main class="wrap"><div class="panel auth">'+logo()+
-      '<h2>Masuk dengan Google</h2><p>Pilih akun contoh untuk melanjutkan.</p>'+
+      '<h2>Masuk dengan Google</h2><p>Pilih akun uji untuk melanjutkan.</p>'+
       db.accounts.filter(u=>u.verified).map(u=>'<button class="btn outline full space" data-act="account" data-account="'+esc(u.id)+'">'+esc(u.name)+' · '+esc(u.email)+'</button>').join('')+
       '<div class="notice">Simulasi Google OAuth; tidak terhubung dengan Google dan tidak meminta akun asli.</div>'+
       btn('Kembali ke halaman masuk','login','outline full')+'</div></main>');
@@ -79,7 +79,7 @@
       '<div class="automation-controls"><div class="field"><label for="job-date">Tanggal simulasi</label><input id="job-date" type="date" value="'+esc(demoDay())+'"></div>'+
       '<button class="btn" id="run-jobs" type="button">Jalankan simulasi</button><button class="btn outline" id="reset-clock" type="button">Gunakan tanggal hari ini</button></div>'+
       '<div class="metrics"><div class="metric"><p>Tagihan otomatis</p><div class="value">'+bills.filter(b=>b.kind==='Otomatis').length+'</div></div><div class="metric"><p>Pengingat aplikasi</p><div class="value">'+reminders.length+'</div></div><div class="metric"><p>Email simulasi</p><div class="value">'+outbox.length+'</div></div></div>'+
-      '<details><summary>Riwayat pengingat dan email dummy</summary>'+table(['Tanggal','Jenis','Penerima','Pesan'],reminders.slice().reverse().map(r=>[esc(r.date),tag(r.type),esc(db.accounts.find(u=>u.id===r.user)?.name||'Penghuni'),esc(r.text)]))+'</details>'+
+      '<details><summary>Riwayat pengingat tagihan</summary>'+table(['Tanggal','Jenis','Penerima','Pesan'],reminders.slice().reverse().map(r=>[esc(r.date),tag(r.type),esc(db.accounts.find(u=>u.id===r.user)?.name||'Penghuni'),esc(r.text)]))+'</details>'+
       '<p class="tiny">Email hanya ditampilkan pada riwayat simulasi. Tidak ada email sungguhan yang dikirim.</p></section>';
   }
 
@@ -107,12 +107,6 @@
 
   function enhance(){
     const path=route();
-    if(path==='login'){
-      const auth=document.querySelector('.auth');
-      if(auth&&!auth.querySelector('[href="#google"]')){
-        const form=auth.querySelector('form');if(form)form.insertAdjacentHTML('afterend','<div class="auth-separator">atau</div>'+btn('Masuk dengan Google','google','outline full'));
-      }
-    }
     if(path.startsWith('register')){
       const f=document.querySelector('#auth');
       if(f&&!f.querySelector('[name="confirmPassword"]')){
@@ -121,7 +115,7 @@
         f.addEventListener('submit',e=>{if(f.password.value!==f.confirmPassword.value){e.preventDefault();e.stopPropagation();toast('Konfirmasi kata sandi belum sama.');}});
       }
     }
-    if(path==='admin/bills'){
+    if(path==='admin/testing'){
       const main=document.querySelector('.main'), first=main?.querySelector('.panel');
       if(first&&!main.querySelector('.automation-panel')){
         first.insertAdjacentHTML('beforebegin',toolsPanel());
@@ -144,7 +138,7 @@
       const f=document.querySelector('#booking');
       if(f&&!f.querySelector('[name="phone"]')){
         const note=f.querySelector('textarea')?.closest('.field');
-        if(note)note.insertAdjacentHTML('beforebegin',field('Nomor HP contoh','phone','tel','08xxxxxxxx','required'));
+        if(note)note.insertAdjacentHTML('beforebegin',field('Nomor HP','phone','tel','08xxxxxxxx','required'));
         if(account()?.phone)f.querySelector('[name="phone"]').value=account().phone;
       }
     }
@@ -155,7 +149,7 @@
         const data=scoped().bills;
         const heading=tableEl.querySelector('thead tr');
         if(heading){const th=document.createElement('th');th.textContent='Jenis';heading.append(th)}
-        Array.from(tableEl.querySelectorAll('tbody tr')).forEach((row,i)=>{const td=document.createElement('td');td.textContent=data[i]?.kind||'Manual / contoh';row.append(td)});
+        Array.from(tableEl.querySelectorAll('tbody tr')).forEach((row,i)=>{const td=document.createElement('td');td.textContent=data[i]?.kind||'Manual';row.append(td)});
       }
     }
     if(path==='tenant/bills'){
