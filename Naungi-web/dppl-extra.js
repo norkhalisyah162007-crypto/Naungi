@@ -111,7 +111,7 @@
       const f=document.querySelector('#auth');
       if(f&&!f.querySelector('[name="confirmPassword"]')){
         const submit=f.querySelector('button[type="submit"],button');
-        if(submit)submit.insertAdjacentHTML('beforebegin',field('Konfirmasi kata sandi','confirmPassword','password','Ulangi kata sandi','required minlength="8"'));
+        if(submit)(f.querySelector('.policy-consent')||submit).insertAdjacentHTML('beforebegin',field('Konfirmasi kata sandi','confirmPassword','password','Ulangi kata sandi','required minlength="8"'));
         f.addEventListener('submit',e=>{if(f.password.value!==f.confirmPassword.value){e.preventDefault();e.stopPropagation();toast('Konfirmasi kata sandi belum sama.');}});
       }
     }

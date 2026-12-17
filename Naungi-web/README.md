@@ -44,3 +44,9 @@ Salin dppl-extra.js ke folder yang sama dengan app.js, kemudian tambahkan <scrip
 ## Penyempurnaan bahasa antarmuka
 Nama akun uji bawaan diperbarui tanpa mengubah ID atau email login. Kata "dummy", "contoh", dan "demo" di label antarmuka normal diganti dengan istilah layanan; keterangan transaksi dan data uji tetap diperlihatkan pada tindakan terkait. Gunakan akun uji, bukan data asli. Pembayaran, unggahan, dan email tidak dikirim ke server.
 Halaman #demo tetap dapat dibuka secara langsung. Setelah masuk sebagai pemilik, buka kembali #demo dan pilih Uji otomatisasi tagihan (alternatif: #admin/testing). Uji Google tersedia melalui #demo, bukan tombol autentikasi publik; tidak ada koneksi Google nyata. Pekerjaan otomatis tagihan normal tetap berjalan.
+
+## Revisi persetujuan dan ketentuan
+- Tautan Syarat dan Ketentuan dan Kebijakan Privasi tersedia di footer; isi kebijakan langganan/pemesanan juga dapat dibuka dalam dialog tanpa meninggalkan formulir.
+- Checkbox wajib pada pendaftaran, pemesanan kamar, serta konfirmasi langganan. Tombol aktif hanya setelah dicentang; validasi langkah submit juga memeriksa persetujuan.
+- Kotak pemberitahuan besar pada rincian langganan diganti dengan keterangan ringkas dekat tombol konfirmasi. Proses tidak menagih uang, dan tidak boleh memakai data pembayaran asli.
+- Ketentuan ini merupakan rancangan prototipe akademik, bukan dokumen layanan komersial. Penegakan sanksi belum diimplementasikan.
